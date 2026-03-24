@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO -->
+  <title>Advanced Java Study Hub — CSC409 | BSc CSIT 7th Semester</title>
+  <meta name="description"
+    content="Comprehensive study hub for Advanced Java Programming (CSC409) — detailed notes for 8 units, 140+ solved past paper questions (2077-2081), BM25 fuzzy search, and syllabus analysis for BSc CSIT exam preparation.">
+  <meta name="keywords"
+    content="CSC409, Advanced Java, BSc CSIT, 7th semester, Tribhuvan University, study notes, past papers, solved questions, exam preparation, servlet, JSP, RMI, CORBA, JDBC, Swing, JavaFX">
+  <meta name="author" content="Asmin Bhattarai">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Advanced Java Study Hub — CSC409">
+  <meta property="og:description"
+    content="Notes, solved questions, and syllabus analysis for Advanced Java Programming (CSC409) exam prep.">
+  <meta property="og:site_name" content="AJ Study Hub">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg">
+  <link rel="shortcut icon" href="favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+
+  <!-- PWA -->
+  <link rel="manifest" href="favicon/site.webmanifest">
+  <meta name="theme-color" content="#6366f1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AJ Hub">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/index.css">
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Advanced Java Study Hub",
+    "description": "Comprehensive study hub for CSC409 Advanced Java Programming",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "./#search?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "Advanced Java Programming",
+    "courseCode": "CSC409",
+    "description": "Advanced Java covering Swing, Event Handling, JDBC, Network Programming, JavaFX, Servlets, JSP, RMI, and CORBA.",
+    "provider": {
+      "@type": "Organization",
+      "name": "Tribhuvan University",
+      "department": "Institute of Science and Technology"
+    },
+    "educationalLevel": "Bachelor",
+    "numberOfCredits": 3
+  }
+  </script>
+</head>
+
+<body>
+  <div id="app">
+    <header class="header" role="banner">
+      <div class="header-inner">
+        <div class="logo" onclick="navigate('')" role="link" tabindex="0" aria-label="Home">
+          <img src="favicon/favicon.svg" alt="AJ" class="logo-icon" width="28" height="28">
+          <span>AJ Study Hub</span>
+        </div>
+        <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+          <button class="nav-link" data-page="" onclick="navigate('')">Home</button>
+          <button class="nav-link" data-page="syllabus" onclick="navigate('syllabus')">Syllabus</button>
+          <button class="nav-link" data-page="questions" onclick="navigate('questions')">Questions</button>
+          <button class="nav-link" data-page="notes" onclick="navigate('notes')">Notes</button>
+        </nav>
+        <div class="header-actions">
+          <button class="search-trigger" onclick="openSearch()" id="searchTrigger" aria-label="Search">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="7" cy="7" r="5" />
+              <path d="M11 11l3 3" />
+            </svg>
+            <span>Search…</span>
+            <kbd>⌘K</kbd>
+          </button>
+          <button class="theme-toggle" onclick="toggleTheme()" id="themeToggle" aria-label="Toggle theme">🌙</button>
+          <button class="mobile-nav-toggle" onclick="toggleMobileNav()" aria-label="Menu">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="nav-overlay" id="navOverlay" onclick="toggleMobileNav()"></div>
+
+    <div class="search-overlay" id="searchOverlay" onclick="if(event.target===this)closeSearch()" role="dialog"
+      aria-label="Search">
+      <div class="search-modal">
+        <div class="search-input-wrap">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="9" r="6" />
+            <path d="M14 14l4 4" />
+          </svg>
+          <input class="search-input" id="searchInput" type="text" placeholder="Search questions, topics, notes…"
+            autocomplete="off" aria-label="Search input">
+        </div>
+        <div class="search-results" id="searchResults"></div>
+        <div class="search-footer">
+          <span>↑↓ Navigate · ↵ Open · Esc Close</span>
+          <span>Fuzzy BM25</span>
+        </div>
+      </div>
+    </div>
+
+    <main class="main page-enter" id="page" role="main"></main>
+
+    <footer class="footer" role="contentinfo">
+      <p>CSC409 Advanced Java Programming · BSc CSIT · Tribhuvan University</p>
+    </footer>
+  </div>
+
+  <!-- Data Layer (order matters: syllabus → papers → engine → notes → answers) -->
+
+  <!-- Syllabus -->
+  <script src="data/syllabus.js"></script>
+
+  <!-- Papers (past papers) -->
+  <script src="data/papers/2077.js"></script>
+  <script src="data/papers/2078.js"></script>
+  <script src="data/papers/2079.js"></script>
+  <script src="data/papers/2080.js"></script>
+  <script src="data/papers/2081.js"></script>
+  <script src="data/papers/model-i.js"></script>
+  <script src="data/papers/model-ii.js"></script>
+  <script src="data/papers/collection.js"></script>
+  <script src="data/engine.js"></script>
+
+  <!-- Notes (per unit) -->
+  <script src="data/notes/unit1.js"></script>
+  <script src="data/notes/unit2.js"></script>
+  <script src="data/notes/unit3.js"></script>
+  <script src="data/notes/unit4.js"></script>
+  <script src="data/notes/unit5.js"></script>
+  <script src="data/notes/unit6.js"></script>
+  <script src="data/notes/unit7.js"></script>
+  <script src="data/notes/unit8.js"></script>
+
+  <!-- Answers (per year/model) -->
+  <script src="data/answers/2077.js"></script>
+  <script src="data/answers/2078.js"></script>
+  <script src="data/answers/2079.js"></script>
+  <script src="data/answers/2080.js"></script>
+  <script src="data/answers/2081.js"></script>
+  <script src="data/answers/model-i.js"></script>
+  <script src="data/answers/model-ii.js"></script>
+  <script src="data/answers/collection.js"></script>
+
+  <!-- App -->
+  <script src="js/search.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
